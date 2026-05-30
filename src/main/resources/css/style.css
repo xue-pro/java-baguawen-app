@@ -1,0 +1,350 @@
+/* ========== 全局 ========== */
+.root {
+    -fx-font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+}
+
+/* ========== 背景图 ========== */
+.main-pane {
+    -fx-background-image: url("/images/background.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+}
+
+/* ========== 毛玻璃面板 ========== */
+
+.sidebar {
+    -fx-background-color: rgba(255,255,255,0.5);
+    -fx-border-color: rgba(255,255,255,0.2) transparent transparent rgba(255,255,255,0.2);
+    -fx-border-width: 1 0 0 1;
+}
+
+.app-title { -fx-text-fill: #1a1a2e; -fx-font-size: 20px; -fx-font-weight: bold; }
+.app-subtitle { -fx-text-fill: rgba(0,0,0,0.4); -fx-font-size: 11px; }
+
+.search-field {
+    -fx-background-color: rgba(255,255,255,0.45);
+    -fx-text-fill: #1a1a2e;
+    -fx-prompt-text-fill: rgba(0,0,0,0.3);
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: rgba(255,255,255,0.25);
+    -fx-border-width: 1;
+    -fx-padding: 8 12;
+    -fx-font-size: 12px;
+}
+.search-field:focused {
+    -fx-background-color: rgba(255,255,255,0.65);
+    -fx-border-color: rgba(79,70,229,0.25);
+}
+
+.section-title { -fx-text-fill: rgba(0,0,0,0.4); -fx-font-size: 10px; -fx-font-weight: bold; }
+
+.category-list { -fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 2 0; }
+.category-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #1a1a2e;
+    -fx-padding: 7 12;
+    -fx-cursor: hand;
+    -fx-background-radius: 8;
+    -fx-font-size: 12.5px;
+}
+.category-list .list-cell:hover { -fx-background-color: rgba(255,255,255,0.35); }
+.category-list .list-cell:selected {
+    -fx-background-color: rgba(79,70,229,0.6);
+    -fx-text-fill: #ffffff;
+}
+.category-list .list-cell:selected .text { -fx-fill: #ffffff; }
+
+.sidebar-btn {
+    -fx-background-color: rgba(255,255,255,0.35);
+    -fx-text-fill: #1a1a2e;
+    -fx-background-radius: 10;
+    -fx-padding: 7 12;
+    -fx-cursor: hand;
+    -fx-font-size: 12px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-border-color: rgba(255,255,255,0.2);
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+}
+.sidebar-btn:hover {
+    -fx-background-color: rgba(79,70,229,0.55);
+    -fx-text-fill: #ffffff;
+    -fx-border-color: transparent;
+}
+
+.interview-btn { -fx-background-color: rgba(239,68,68,0.6); -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-border-color: transparent; }
+.interview-btn:hover { -fx-background-color: rgba(220,38,38,0.75); }
+
+.logout-btn { -fx-background-color: transparent; -fx-text-fill: rgba(0,0,0,0.35); -fx-font-size: 11.5px; -fx-border-color: transparent; }
+.logout-btn:hover { -fx-background-color: rgba(239,68,68,0.1); -fx-text-fill: #ef4444; }
+
+.diff-btn { -fx-background-radius: 20; -fx-padding: 4 14; -fx-font-size: 11px; -fx-cursor: hand; -fx-border-color: rgba(255,255,255,0.2); -fx-border-width: 1; -fx-font-weight: bold; }
+.easy-btn { -fx-background-color: rgba(16,185,129,0.2); -fx-text-fill: #059669; }
+.easy-btn:hover { -fx-background-color: rgba(16,185,129,0.35); }
+.medium-btn { -fx-background-color: rgba(245,158,11,0.2); -fx-text-fill: #d97706; }
+.medium-btn:hover { -fx-background-color: rgba(245,158,11,0.35); }
+.hard-btn { -fx-background-color: rgba(239,68,68,0.2); -fx-text-fill: #dc2626; }
+.hard-btn:hover { -fx-background-color: rgba(239,68,68,0.35); }
+
+/* ========== 中间内容区 ========== */
+.content-area { -fx-background-color: transparent; }
+
+.top-bar {
+    -fx-padding: 0 0 8 0;
+    -fx-background-color: rgba(255,255,255,0.4);
+    -fx-background-radius: 10;
+    -fx-border-color: rgba(255,255,255,0.2);
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+}
+
+.current-category { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #1a1a2e; }
+
+.progress-label, .today-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: #4f46e5;
+    -fx-background-color: rgba(79,70,229,0.12);
+    -fx-padding: 4 12;
+    -fx-background-radius: 20;
+    -fx-font-weight: bold;
+    -fx-border-color: rgba(79,70,229,0.15);
+    -fx-border-width: 1;
+    -fx-border-radius: 20;
+}
+
+.question-list { -fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 0 2; }
+.question-list .list-cell {
+    -fx-background-color: rgba(255,255,255,0.4);
+    -fx-background-radius: 12;
+    -fx-padding: 14 16;
+    -fx-cursor: hand;
+    -fx-border-color: rgba(255,255,255,0.2);
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+}
+.question-list .list-cell:hover {
+    -fx-background-color: rgba(255,255,255,0.55);
+}
+.question-list .list-cell:selected {
+    -fx-background-color: rgba(255,255,255,0.65);
+    -fx-border-color: rgba(79,70,229,0.25);
+    -fx-border-width: 1.5;
+}
+
+/* ========== 右侧详情面板 ========== */
+.detail-panel {
+    -fx-background-color: rgba(255,255,255,0.5);
+    -fx-border-color: rgba(255,255,255,0.2) transparent transparent rgba(255,255,255,0.2);
+    -fx-border-width: 1 0 0 1;
+}
+
+.detail-title { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #1a1a2e; -fx-wrap-text: true; }
+
+.back-btn {
+    -fx-background-color: rgba(255,255,255,0.45);
+    -fx-text-fill: #1a1a2e;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 5 12;
+    -fx-background-radius: 8;
+    -fx-border-color: rgba(255,255,255,0.3);
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+}
+.back-btn:hover {
+    -fx-background-color: rgba(79,70,229,0.5);
+    -fx-text-fill: #ffffff;
+    -fx-border-color: transparent;
+}
+
+.meta-tag {
+    -fx-font-size: 10.5px;
+    -fx-text-fill: rgba(0,0,0,0.5);
+    -fx-background-color: rgba(255,255,255,0.35);
+    -fx-padding: 3 10;
+    -fx-background-radius: 20;
+    -fx-border-color: rgba(255,255,255,0.2);
+    -fx-border-width: 1;
+    -fx-border-radius: 20;
+}
+
+.action-btn {
+    -fx-background-color: rgba(255,255,255,0.4);
+    -fx-text-fill: #1a1a2e;
+    -fx-background-radius: 8;
+    -fx-padding: 6 14;
+    -fx-cursor: hand;
+    -fx-font-size: 11.5px;
+    -fx-border-color: rgba(255,255,255,0.2);
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+}
+.action-btn:hover {
+    -fx-background-color: rgba(79,70,229,0.6);
+    -fx-text-fill: #ffffff;
+    -fx-border-color: transparent;
+}
+
+.section-label { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1a1a2e; }
+
+.question-content-box {
+    -fx-background-color: rgba(255,255,255,0.4);
+    -fx-background-radius: 12;
+    -fx-padding: 12;
+    -fx-border-color: rgba(255,255,255,0.2);
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+}
+
+.question-content { -fx-text-fill: #1a1a2e; -fx-font-size: 12.5px; -fx-wrap-text: true; -fx-line-spacing: 2; }
+
+.toggle-answer-btn {
+    -fx-background-color: rgba(79,70,229,0.6);
+    -fx-text-fill: #ffffff;
+    -fx-background-radius: 8;
+    -fx-padding: 9 20;
+    -fx-cursor: hand;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+}
+.toggle-answer-btn:hover { -fx-background-color: rgba(67,56,202,0.75); }
+
+/* ========== 模拟面试 ========== */
+.interview-pane {
+    -fx-background-image: url("/images/interview-bg.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+}
+
+.interview-pane .split-pane { -fx-background-color: transparent; -fx-padding: 0; }
+.interview-pane .split-pane-divider { -fx-padding: 0; -fx-background-color: rgba(255,255,255,0.15); }
+
+.interview-top-bar {
+    -fx-background-color: rgba(255,255,255,0.5);
+    -fx-border-color: rgba(255,255,255,0.2) transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 14 20;
+}
+
+.interview-title { -fx-text-fill: #1a1a2e; -fx-font-size: 17px; -fx-font-weight: bold; }
+.interview-index { -fx-text-fill: rgba(0,0,0,0.45); -fx-font-size: 13px; }
+.interview-timer {
+    -fx-text-fill: #d97706;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Consolas","JetBrains Mono",monospace;
+    -fx-background-color: rgba(255,255,255,0.35);
+    -fx-background-radius: 8;
+    -fx-padding: 4 12;
+    -fx-border-color: rgba(255,255,255,0.2);
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+}
+
+.interview-content {
+    -fx-background-color: rgba(255,255,255,0.5);
+    -fx-border-color: rgba(255,255,255,0.2);
+    -fx-border-width: 1;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+}
+
+.interview-question-title { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1a1a2e; }
+.interview-question-content { -fx-font-size: 14px; -fx-text-fill: #1a1a2e; -fx-wrap-text: true; }
+
+.show-answer-btn {
+    -fx-background-color: rgba(245,158,11,0.55);
+    -fx-text-fill: #ffffff;
+    -fx-background-radius: 8;
+    -fx-padding: 9 20;
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+}
+.show-answer-btn:hover { -fx-background-color: rgba(217,119,6,0.7); }
+
+.interview-bottom-bar {
+    -fx-background-color: rgba(255,255,255,0.5);
+    -fx-border-color: rgba(255,255,255,0.2) transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 14 20;
+}
+
+.nav-btn {
+    -fx-background-color: rgba(255,255,255,0.35);
+    -fx-text-fill: #1a1a2e;
+    -fx-background-radius: 8;
+    -fx-padding: 8 20;
+    -fx-cursor: hand;
+    -fx-border-color: rgba(255,255,255,0.2);
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+}
+.nav-btn:hover { -fx-background-color: rgba(255,255,255,0.5); -fx-text-fill: #4f46e5; -fx-border-color: rgba(79,70,229,0.25); }
+
+.primary-btn { -fx-background-color: rgba(79,70,229,0.55); -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-border-color: transparent; }
+.primary-btn:hover { -fx-background-color: rgba(67,56,202,0.7); }
+
+.end-btn { -fx-background-color: rgba(239,68,68,0.55); -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-padding: 8 20; -fx-cursor: hand; -fx-font-weight: bold; -fx-border-color: transparent; }
+.end-btn:hover { -fx-background-color: rgba(220,38,38,0.7); }
+
+/* ========== 答题笔记 ========== */
+.note-toggle-btn { -fx-background-color: rgba(245,158,11,0.6); -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-padding: 5 14; -fx-cursor: hand; -fx-font-size: 11.5px; -fx-font-weight: bold; -fx-border-color: transparent; }
+.note-toggle-btn:hover { -fx-background-color: rgba(217,119,6,0.75); }
+.note-toggle-btn:disabled { -fx-opacity: 0.5; }
+
+.note-textarea {
+    -fx-background-color: transparent;
+    -fx-text-fill: #1a1a2e;
+    -fx-font-size: 12.5px;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: rgba(255,255,255,0.2);
+    -fx-border-width: 1;
+    -fx-padding: 10;
+    -fx-wrap-text: true;
+    -fx-control-inner-background: transparent;
+}
+.note-textarea .content { -fx-background-color: transparent; }
+
+.note-save-btn { -fx-background-color: rgba(16,185,129,0.6); -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-padding: 5 14; -fx-cursor: hand; -fx-font-size: 11.5px; -fx-font-weight: bold; -fx-border-color: transparent; }
+.note-save-btn:hover { -fx-background-color: rgba(5,150,105,0.75); }
+
+/* ========== AI 问答 ========== */
+.ai-chat-box {
+    -fx-background-color: rgba(255,255,255,0.4);
+    -fx-background-radius: 12;
+    -fx-padding: 8;
+    -fx-border-color: rgba(255,255,255,0.2);
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+}
+
+.ai-input {
+    -fx-background-color: rgba(255,255,255,0.45);
+    -fx-text-fill: #1a1a2e;
+    -fx-prompt-text-fill: rgba(0,0,0,0.3);
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: rgba(255,255,255,0.25);
+    -fx-border-width: 1;
+    -fx-padding: 7 12;
+    -fx-font-size: 12px;
+}
+.ai-input:focused { -fx-border-color: rgba(79,70,229,0.3); -fx-background-color: rgba(255,255,255,0.6); }
+
+.ai-send-btn { -fx-background-color: rgba(124,58,237,0.6); -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-padding: 7 18; -fx-cursor: hand; -fx-font-size: 12px; -fx-font-weight: bold; -fx-border-color: transparent; }
+.ai-send-btn:hover { -fx-background-color: rgba(109,40,217,0.75); }
+
+/* ========== 滚动条 ========== */
+.scroll-bar { -fx-background-color: transparent; }
+.scroll-bar .thumb { -fx-background-color: rgba(0,0,0,0.1); -fx-background-radius: 4; }
+.scroll-bar .thumb:hover { -fx-background-color: rgba(0,0,0,0.2); }
+.scroll-bar .increment-button, .scroll-bar .decrement-button { -fx-padding: 0; }
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow { -fx-shape: " "; -fx-padding: 0; }
+
+.separator .line { -fx-border-color: rgba(0,0,0,0.06); -fx-border-width: 1 0 0 0; }

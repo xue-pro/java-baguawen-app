@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.web.WebView?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.baguawen.controller.InterviewController"
+            prefWidth="900" prefHeight="700" styleClass="interview-pane">
+
+    <!-- 顶部状态栏 -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20" styleClass="interview-top-bar">
+            <padding><Insets top="12" right="20" bottom="12" left="20"/></padding>
+            <Label fx:id="interviewTitle" text="🎯 模拟面试" styleClass="interview-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="questionIndex" text="1 / 5" styleClass="interview-index"/>
+            <Label fx:id="timerLabel" text="00:00" styleClass="interview-timer"/>
+        </HBox>
+    </top>
+
+    <!-- 中间内容区 -->
+    <center>
+        <SplitPane orientation="VERTICAL" dividerPositions="0.5">
+            <!-- 上半：题目 + 参考答案 -->
+            <VBox spacing="10" styleClass="interview-content">
+                <padding><Insets top="15" right="20" bottom="10" left="20"/></padding>
+                <Label fx:id="questionTitle" wrapText="true" styleClass="interview-question-title"/>
+                <Label fx:id="questionContent" wrapText="true" styleClass="interview-question-content"
+                       VBox.vgrow="SOMETIMES"/>
+                <Button fx:id="showAnswerBtn" text="💡 查看参考答案" styleClass="show-answer-btn"
+                        onAction="#onShowAnswer" maxWidth="1.7976931348623157E308"/>
+                <WebView fx:id="answerView" prefHeight="200" VBox.vgrow="ALWAYS"
+                         visible="false" managed="false"/>
+            </VBox>
+
+            <!-- 下半：我的答题 -->
+            <VBox spacing="8" styleClass="interview-content" style="-fx-background-color: transparent;">
+                <padding><Insets top="10" right="20" bottom="10" left="20"/></padding>
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Label text="✏️ 我的答题" styleClass="section-label"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="saveInterviewNoteBtn" text="💾 保存" styleClass="note-save-btn"
+                            onAction="#onSaveNote"/>
+                </HBox>
+                <TextArea fx:id="noteTextArea" promptText="在这里写下你的答案..." styleClass="note-textarea"
+                          VBox.vgrow="ALWAYS" wrapText="true">
+                    <VBox.margin><Insets top="4" right="0" bottom="0" left="0"/></VBox.margin>
+                </TextArea>
+            </VBox>
+        </SplitPane>
+    </center>
+
+    <!-- 底部操作栏 -->
+    <bottom>
+        <HBox alignment="CENTER" spacing="15" styleClass="interview-bottom-bar">
+            <padding><Insets top="12" right="20" bottom="12" left="20"/></padding>
+            <Button fx:id="prevBtn" text="⬅ 上一题" styleClass="nav-btn" onAction="#onPrev"
+                    disable="true"/>
+            <Button fx:id="nextBtn" text="下一题 ➡" styleClass="nav-btn primary-btn" onAction="#onNext"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="endBtn" text="🏁 结束面试" styleClass="end-btn" onAction="#onEnd"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

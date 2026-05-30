@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.baguawen.controller.LoginController">
+
+    <!-- 背景图 -->
+    <ImageView fitWidth="480" fitHeight="620" preserveRatio="false">
+        <image>
+            <Image url="@/images/login-bg.jpg"/>
+        </image>
+    </ImageView>
+
+    <!-- 毛玻璃登录卡片 -->
+    <VBox alignment="CENTER" spacing="0" maxWidth="380" maxHeight="540"
+          style="-fx-background-color: rgba(255,255,255,0.3); -fx-background-radius: 16; -fx-border-color: rgba(255,255,255,0.45); -fx-border-radius: 16; -fx-border-width: 1; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 24, 0, 0, 6);">
+        <padding><Insets top="35" right="35" bottom="35" left="35"/></padding>
+
+        <!-- Logo -->
+        <VBox alignment="CENTER" spacing="8">
+            <VBox.margin><Insets top="0" right="0" bottom="25" left="0"/></VBox.margin>
+            <Label text="☕" styleClass="login-logo-icon"/>
+            <Label text="Java 八股文" styleClass="login-logo-title"/>
+            <Label text="面试刷题助手" styleClass="login-logo-subtitle"/>
+        </VBox>
+
+        <!-- 登录表单 -->
+        <VBox spacing="14" alignment="CENTER_LEFT" maxWidth="310">
+            <Label text="账号" styleClass="login-label"/>
+            <TextField fx:id="usernameField" promptText="请输入账号" styleClass="login-input"
+                       maxWidth="1.7976931348623157E308"/>
+
+            <Label text="密码" styleClass="login-label">
+                <VBox.margin><Insets top="6" right="0" bottom="0" left="0"/></VBox.margin>
+            </Label>
+            <PasswordField fx:id="passwordField" promptText="请输入密码" styleClass="login-input"
+                           maxWidth="1.7976931348623157E308"/>
+
+            <!-- 记住密码 + 错误提示 -->
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <VBox.margin><Insets top="2" right="0" bottom="0" left="0"/></VBox.margin>
+                <CheckBox fx:id="rememberCheckBox" text="记住密码" styleClass="remember-checkbox"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="errorLabel" text="" styleClass="login-error" visible="false" managed="false"/>
+            </HBox>
+
+            <!-- 登录按钮 -->
+            <Button fx:id="loginBtn" text="登 录" styleClass="login-btn" onAction="#onLogin"
+                    maxWidth="1.7976931348623157E308">
+                <VBox.margin><Insets top="10" right="0" bottom="0" left="0"/></VBox.margin>
+            </Button>
+        </VBox>
+
+        <!-- 分隔线 -->
+        <HBox alignment="CENTER" spacing="12" maxWidth="310">
+            <VBox.margin><Insets top="22" right="0" bottom="0" left="0"/></VBox.margin>
+            <Separator HBox.hgrow="ALWAYS"/>
+            <Label text="其他登录方式" styleClass="login-divider-text"/>
+            <Separator HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <!-- 第三方登录 -->
+        <HBox alignment="CENTER" spacing="24">
+            <VBox.margin><Insets top="16" right="0" bottom="0" left="0"/></VBox.margin>
+            <VBox alignment="CENTER" spacing="6">
+                <Button text="微" styleClass="login-social-btn wechat-btn" onAction="#onWechatLogin"/>
+                <Label text="微信" styleClass="login-social-label"/>
+            </VBox>
+            <VBox alignment="CENTER" spacing="6">
+                <Button text="Q" styleClass="login-social-btn qq-btn" onAction="#onQQLogin"/>
+                <Label text="QQ" styleClass="login-social-label"/>
+            </VBox>
+        </HBox>
+
+        <!-- 底部 -->
+        <Label text="首次使用默认账号: tyy / 123456" styleClass="login-hint">
+            <VBox.margin><Insets top="24" right="0" bottom="0" left="0"/></VBox.margin>
+        </Label>
+    </VBox>
+
+</StackPane>

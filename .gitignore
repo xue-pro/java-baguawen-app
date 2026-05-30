@@ -1,0 +1,36 @@
+# Maven
+target/
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 应用数据（用户个人配置，不上传）
+*.db
+*.properties
+
+# 打包输出（太大，不上传）
+dist/Java八股文/
+dist/*.jpg
+dist/*.ico
+
+# 日志
+*.log
+logs/

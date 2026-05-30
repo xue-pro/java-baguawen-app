@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.web.WebView?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.baguawen.controller.MainController"
+            prefWidth="1200" prefHeight="750" styleClass="main-pane">
+
+    <!-- ========== 左侧边栏 ========== -->
+    <left>
+        <VBox prefWidth="260" styleClass="sidebar">
+            <padding><Insets top="15" right="10" bottom="15" left="15"/></padding>
+
+            <Label text="☕ Java 八股文" styleClass="app-title"/>
+            <Label text="面试刷题助手" styleClass="app-subtitle"/>
+
+            <TextField fx:id="searchField" promptText="🔍 搜索题目..." styleClass="search-field">
+                <VBox.margin><Insets top="15" right="0" bottom="10" left="0"/></VBox.margin>
+            </TextField>
+
+            <Label text="📁 题目分类" styleClass="section-title">
+                <VBox.margin><Insets top="10" right="0" bottom="5" left="0"/></VBox.margin>
+            </Label>
+            <ListView fx:id="categoryList" prefHeight="280" styleClass="category-list"
+                      VBox.vgrow="ALWAYS"/>
+
+            <Label text="⚡ 快捷操作" styleClass="section-title">
+                <VBox.margin><Insets top="10" right="0" bottom="5" left="0"/></VBox.margin>
+            </Label>
+            <Button text="⭐ 我的收藏" styleClass="sidebar-btn" onAction="#onShowFavorites"
+                    maxWidth="1.7976931348623157E308"/>
+            <Button text="❓ 未掌握题目" styleClass="sidebar-btn" onAction="#onShowUnmastered"
+                    maxWidth="1.7976931348623157E308">
+                <VBox.margin><Insets top="5" right="0" bottom="0" left="0"/></VBox.margin>
+            </Button>
+            <Button text="🎯 模拟面试" styleClass="sidebar-btn interview-btn" onAction="#onStartInterview"
+                    maxWidth="1.7976931348623157E308">
+                <VBox.margin><Insets top="5" right="0" bottom="0" left="0"/></VBox.margin>
+            </Button>
+
+            <Label text="📊 难度筛选" styleClass="section-title">
+                <VBox.margin><Insets top="10" right="0" bottom="5" left="0"/></VBox.margin>
+            </Label>
+            <HBox spacing="8">
+                <Button text="简单" styleClass="diff-btn easy-btn" onAction="#onFilterEasy"/>
+                <Button text="中等" styleClass="diff-btn medium-btn" onAction="#onFilterMedium"/>
+                <Button text="困难" styleClass="diff-btn hard-btn" onAction="#onFilterHard"/>
+            </HBox>
+
+            <!-- 退出登录 -->
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="🚪 退出登录" styleClass="sidebar-btn logout-btn" onAction="#onLogout"
+                    maxWidth="1.7976931348623157E308">
+                <VBox.margin><Insets top="10" right="0" bottom="0" left="0"/></VBox.margin>
+            </Button>
+        </VBox>
+    </left>
+
+    <!-- ========== 中间题目列表 + 答题区 ========== -->
+    <center>
+        <VBox styleClass="content-area">
+            <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="15" styleClass="top-bar">
+                <Label fx:id="currentCategoryLabel" text="全部题目" styleClass="current-category"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="progressLabel" text="进度: 0/0" styleClass="progress-label"/>
+                <Label fx:id="todayLabel" text="今日: 0" styleClass="today-label"/>
+            </HBox>
+
+            <Separator>
+                <VBox.margin><Insets top="5" right="0" bottom="10" left="0"/></VBox.margin>
+            </Separator>
+
+            <!-- 题目列表 -->
+            <ListView fx:id="questionList" styleClass="question-list" VBox.vgrow="ALWAYS"/>
+
+            <!-- 答题区域（选中题目后显示，占一半） -->
+            <VBox fx:id="noteBox" visible="false" managed="false" VBox.vgrow="ALWAYS"
+                  style="-fx-background-color: transparent;">
+                <VBox.margin><Insets top="8" right="0" bottom="0" left="0"/></VBox.margin>
+                <Separator>
+                    <VBox.margin><Insets top="0" right="0" bottom="6" left="0"/></VBox.margin>
+                </Separator>
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Label text="✏️ 我的答题" styleClass="section-label"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="saveNoteBtn" text="💾 保存" styleClass="note-save-btn"
+                            onAction="#onSaveNote"/>
+                </HBox>
+                <TextArea fx:id="noteTextArea" promptText="在这里写下你的答案、笔记、心得..." styleClass="note-textarea"
+                          VBox.vgrow="ALWAYS" wrapText="true">
+                    <VBox.margin><Insets top="5" right="0" bottom="0" left="0"/></VBox.margin>
+                </TextArea>
+            </VBox>
+        </VBox>
+    </center>
+
+    <!-- ========== 右侧详情面板 ========== -->
+    <right>
+        <VBox prefWidth="480" styleClass="detail-panel">
+            <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+
+            <!-- 顶部返回栏 -->
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Button fx:id="backBtn" text="← 返回" styleClass="back-btn" onAction="#onBack"
+                        visible="false" managed="false"/>
+                <Label fx:id="detailTitle" text="选择一道题目开始学习" wrapText="true" styleClass="detail-title"
+                       HBox.hgrow="ALWAYS"/>
+            </HBox>
+
+            <!-- 操作栏 -->
+            <HBox spacing="8" styleClass="detail-meta">
+                <VBox.margin><Insets top="8" right="0" bottom="10" left="0"/></VBox.margin>
+                <Label fx:id="detailCategory" styleClass="meta-tag"/>
+                <Label fx:id="detailDifficulty" styleClass="meta-tag"/>
+                <Label fx:id="detailViewCount" styleClass="meta-tag"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="masteredBtn" text="✅ 已掌握" styleClass="action-btn"
+                        onAction="#onToggleMastered" disable="true"/>
+                <Button fx:id="favoriteBtn" text="⭐ 收藏" styleClass="action-btn"
+                        onAction="#onToggleFavorite" disable="true"/>
+            </HBox>
+
+            <Separator/>
+
+            <!-- 题目内容 -->
+            <Label text="📝 题目" styleClass="section-label">
+                <VBox.margin><Insets top="10" right="0" bottom="5" left="0"/></VBox.margin>
+            </Label>
+            <VBox styleClass="question-content-box" VBox.vgrow="SOMETIMES">
+                <Label fx:id="detailContent" wrapText="true" styleClass="question-content"/>
+            </VBox>
+
+            <!-- 参考答案 -->
+            <Label text="📖 参考答案" styleClass="section-label">
+                <VBox.margin><Insets top="10" right="0" bottom="5" left="0"/></VBox.margin>
+            </Label>
+            <Button fx:id="toggleAnswerBtn" text="显示答案" styleClass="toggle-answer-btn"
+                    onAction="#onToggleAnswer" maxWidth="1.7976931348623157E308"/>
+            <WebView fx:id="answerWebView" prefHeight="350" VBox.vgrow="ALWAYS"
+                     visible="false" managed="false"/>
+
+            <!-- AI 问答 -->
+            <Separator>
+                <VBox.margin><Insets top="10" right="0" bottom="5" left="0"/></VBox.margin>
+            </Separator>
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Label text="🤖 AI 问答" styleClass="section-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="clearChatBtn" text="🗑 清空" styleClass="action-btn"
+                        onAction="#onClearChat"/>
+                <Button fx:id="aiSettingsBtn" text="⚙ 设置" styleClass="action-btn"
+                        onAction="#onAiSettings"/>
+            </HBox>
+            <VBox styleClass="ai-chat-box" VBox.vgrow="ALWAYS" prefHeight="200">
+                <WebView fx:id="aiChatWebView" VBox.vgrow="ALWAYS"/>
+                <HBox spacing="8">
+                    <VBox.margin><Insets top="8" right="0" bottom="0" left="0"/></VBox.margin>
+                    <TextField fx:id="aiInputField" promptText="输入你的问题..." styleClass="ai-input"
+                               HBox.hgrow="ALWAYS" onAction="#onAiAsk"/>
+                    <Button fx:id="aiSendBtn" text="发送" styleClass="ai-send-btn"
+                            onAction="#onAiAsk"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </right>
+
+</BorderPane>
